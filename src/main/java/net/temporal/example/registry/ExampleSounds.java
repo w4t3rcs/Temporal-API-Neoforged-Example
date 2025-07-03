@@ -14,8 +14,6 @@ public final class ExampleSounds {
     private static final SoundEventFactory SOUND_EVENT_FACTORY = new SoundEventFactory();
 
     @EnglishTranslation("Example Sound")
-    @SoundDescription(
-            @SoundDescription.Sound(fileName = "example_sound")
-    )
+    @SoundDescription(@SoundDescription.Sound(fileName = "example_sound"))
     public static final Holder<SoundEvent> EXAMPLE_SOUND = SOUND_EVENT_FACTORY.create("example_sound");
 }

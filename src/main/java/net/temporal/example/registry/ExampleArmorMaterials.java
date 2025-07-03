@@ -1,24 +1,27 @@
 package net.temporal.example.registry;
 
-import com.temporal.api.core.engine.io.metadata.annotation.data.model.ArmorAsset;
+import com.temporal.api.core.engine.io.context.InjectionContext;
 import com.temporal.api.core.engine.io.metadata.annotation.injection.Injected;
-import com.temporal.api.core.registry.factory.other.ArmorMaterialFactory;
+import com.temporal.api.core.engine.io.metadata.annotation.injection.Registry;
+import com.temporal.api.core.registry.factory.common.ArmorMaterialFactory;
 import net.minecraft.Util;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
 import net.temporal.example.tag.ExampleItemTags;
 
 import java.util.EnumMap;
 
 @Injected(false)
-public final class ExampleArmorMaterials {
-    @ArmorAsset
-    public static ArmorMaterial EXAMPLE_ARMOR_MATERIAL = ArmorMaterialFactory.create("example", Util.make(new EnumMap<>(ArmorType.class), (map) -> {
-        map.put(ArmorType.BOOTS, 4);
-        map.put(ArmorType.LEGGINGS, 7);
-        map.put(ArmorType.CHESTPLATE, 9);
-        map.put(ArmorType.HELMET, 4);
-        map.put(ArmorType.BODY, 12);
-    }), 16, 4, 4F, 0.5F, ExampleItemTags.REPAIRS_EXAMPLE_ARMOR, SoundEvents.ARMOR_EQUIP_GENERIC, true);
+public class ExampleArmorMaterials {
+    @Registry
+    private static final ArmorMaterialFactory ARMOR_MATERIAL_FACTORY = InjectionContext.getFromInstance(ArmorMaterialFactory.class);
+
+    public static Holder<ArmorMaterial> EXAMPLE_ARMOR_MATERIAL = ARMOR_MATERIAL_FACTORY.create("example", Util.make(new EnumMap<>(ArmorItem.Type.class), (map) -> {
+        map.put(ArmorItem.Type.BOOTS, 4);
+        map.put(ArmorItem.Type.LEGGINGS, 7);
+        map.put(ArmorItem.Type.CHESTPLATE, 9);
+        map.put(ArmorItem.Type.HELMET, 4);
+        map.put(ArmorItem.Type.BODY, 12);
+    }), 4, 4F, 0.5F, ExampleItemTags.REPAIRS_EXAMPLE_ARMOR, ExampleSounds.EXAMPLE_SOUND);
 }

@@ -9,7 +9,7 @@ import net.temporal.example.ExampleMod;
 import net.temporal.example.registry.ExampleBlocks;
 import net.temporal.example.registry.ExampleItems;
 
-@EventBusSubscriber(modid = ExampleMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = ExampleMod.MOD_ID)
 public final class CreativeModeTabEventListener {
     @SubscribeEvent
     public static void listenEvent(BuildCreativeModeTabContentsEvent event) {

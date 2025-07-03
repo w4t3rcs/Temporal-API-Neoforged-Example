@@ -69,35 +69,35 @@ public final class ExampleBlocks {
     @EnglishTranslation("Example Planks")
     public static final DeferredBlock<?> EXAMPLE_PLANKS = BLOCK_FACTORY.create("example_planks", BlockPropertiesFactory.planks());
 
-    @BlockModel(BlockModelType.PLANKS_SLAB)
+    @BlockModel(BlockModelType.SLAB)
     @BlockLootTable
     @EnglishTranslation("Example Slab")
-    public static final DeferredBlock<?> EXAMPLE_SLAB = BLOCK_FACTORY.createSlab("example_slab", BlockPropertiesFactory.planks());
+    public static final DeferredBlock<?> EXAMPLE_SLAB = BLOCK_FACTORY.createSlab("example_planks_slab", BlockPropertiesFactory.planks());
 
-    @BlockModel(BlockModelType.PLANKS_STAIRS)
+    @BlockModel(BlockModelType.STAIRS)
     @BlockLootTable
     @EnglishTranslation("Example Stairs")
-    public static final DeferredBlock<?> EXAMPLE_STAIRS = BLOCK_FACTORY.createStair("example_stairs", BlockPropertiesFactory.planks());
+    public static final DeferredBlock<?> EXAMPLE_STAIRS = BLOCK_FACTORY.createStair("example_planks_stairs", BlockPropertiesFactory.planks());
 
-    @BlockModel(BlockModelType.PLANKS_BUTTON)
+    @BlockModel(BlockModelType.BUTTON)
     @BlockLootTable
     @EnglishTranslation("Example Button")
-    public static final DeferredBlock<?> EXAMPLE_BUTTON = BLOCK_FACTORY.createButton("example_button");
+    public static final DeferredBlock<?> EXAMPLE_BUTTON = BLOCK_FACTORY.createButton("example_planks_button");
 
-    @BlockModel(BlockModelType.PLANKS_PRESSURE_PLATE)
+    @BlockModel(BlockModelType.PRESSURE_PLATE)
     @BlockLootTable
     @EnglishTranslation("Example Pressure Plate")
-    public static final DeferredBlock<?> EXAMPLE_PRESSURE_PLATE = BLOCK_FACTORY.createPressurePlate("example_pressure_plate");
+    public static final DeferredBlock<?> EXAMPLE_PRESSURE_PLATE = BLOCK_FACTORY.createPressurePlate("example_planks_pressure_plate");
 
     @BlockTagComponent("fences")
-    @BlockModel(BlockModelType.PLANKS_FENCE)
+    @BlockModel(BlockModelType.FENCE)
     @BlockLootTable
     @EnglishTranslation("Example Fence")
-    public static final DeferredBlock<?> EXAMPLE_FENCE = BLOCK_FACTORY.createFence("example_fence");
+    public static final DeferredBlock<?> EXAMPLE_FENCE = BLOCK_FACTORY.createFence("example_planks_fence");
 
     @BlockTagComponent("fence_gates")
-    @BlockModel(BlockModelType.PLANKS_FENCE_GATE)
+    @BlockModel(BlockModelType.FENCE_GATE)
     @BlockLootTable
     @EnglishTranslation("Example Fence Gate")
-    public static final DeferredBlock<?> EXAMPLE_FENCE_GATE = BLOCK_FACTORY.createFenceGate("example_fence_gate");
+    public static final DeferredBlock<?> EXAMPLE_FENCE_GATE = BLOCK_FACTORY.createFenceGate("example_planks_fence_gate");
 }
