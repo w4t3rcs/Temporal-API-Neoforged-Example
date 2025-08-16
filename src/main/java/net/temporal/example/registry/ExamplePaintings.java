@@ -10,5 +10,5 @@ import net.minecraft.world.entity.decoration.PaintingVariant;
 @Injected(false)
 public final class ExamplePaintings {
     @Painting
-    private static final ResourceKey<PaintingVariant> EXAMPLE = ResourceUtils.createResourceKey(Registries.PAINTING_VARIANT, "example");
+    private static final ResourceKey<PaintingVariant> EXAMPLE = ResourceUtils.createKey(Registries.PAINTING_VARIANT, "example");
 }

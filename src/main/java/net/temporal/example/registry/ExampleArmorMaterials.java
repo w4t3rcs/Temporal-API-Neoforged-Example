@@ -1,6 +1,6 @@
 package net.temporal.example.registry;
 
-import com.temporal.api.core.engine.io.context.InjectionContext;
+import com.temporal.api.core.engine.io.context.InjectionPool;
 import com.temporal.api.core.engine.io.metadata.annotation.injection.Injected;
 import com.temporal.api.core.engine.io.metadata.annotation.injection.Registry;
 import com.temporal.api.core.registry.factory.common.ArmorMaterialFactory;
@@ -13,9 +13,9 @@ import net.temporal.example.tag.ExampleItemTags;
 import java.util.EnumMap;
 
 @Injected(false)
-public class ExampleArmorMaterials {
+public final class ExampleArmorMaterials {
     @Registry
-    private static final ArmorMaterialFactory ARMOR_MATERIAL_FACTORY = InjectionContext.getFromInstance(ArmorMaterialFactory.class);
+    private static final ArmorMaterialFactory ARMOR_MATERIAL_FACTORY = InjectionPool.getFromInstance(ArmorMaterialFactory.class);
 
     public static Holder<ArmorMaterial> EXAMPLE_ARMOR_MATERIAL = ARMOR_MATERIAL_FACTORY.create("example", Util.make(new EnumMap<>(ArmorItem.Type.class), (map) -> {
         map.put(ArmorItem.Type.BOOTS, 4);

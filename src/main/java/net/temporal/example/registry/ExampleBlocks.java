@@ -1,6 +1,6 @@
 package net.temporal.example.registry;
 
-import com.temporal.api.core.engine.io.context.InjectionContext;
+import com.temporal.api.core.engine.io.context.InjectionPool;
 import com.temporal.api.core.engine.io.metadata.annotation.data.language.EnglishTranslation;
 import com.temporal.api.core.engine.io.metadata.annotation.data.model.BlockModel;
 import com.temporal.api.core.engine.io.metadata.annotation.data.other.BlockLootTable;
@@ -11,13 +11,18 @@ import com.temporal.api.core.engine.io.metadata.constant.BlockLootTableType;
 import com.temporal.api.core.engine.io.metadata.constant.BlockModelType;
 import com.temporal.api.core.registry.factory.other.BlockPropertiesFactory;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.block.CeilingHangingSignBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.WallHangingSignBlock;
+import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.temporal.example.worldgen.ExampleConfiguredFeatures;
 
 @Injected(false)
 public final class ExampleBlocks {
     @Registry
-    private static final ExampleBlockFactory BLOCK_FACTORY = InjectionContext.getFromInstance(ExampleBlockFactory.class);
+    private static final ExampleBlockFactory BLOCK_FACTORY = InjectionPool.getFromInstance(ExampleBlockFactory.class);
 
     @BlockModel
     @BlockLootTable
@@ -25,8 +30,8 @@ public final class ExampleBlocks {
     public static final DeferredBlock<?> EXAMPLE_BLOCK = BLOCK_FACTORY.create("example_block", BlockPropertiesFactory.empty());
 
     @BlockModel
-    @BlockTagComponent({"mineable/pickaxe", "needs_diamond_tool"})
-    @BlockLootTable(value = BlockLootTableType.OTHER, itemId = "example_ingot")
+    @BlockTagComponent({"minecraft:mineable/pickaxe", "minecraft:needs_diamond_tool"})
+    @BlockLootTable(value = BlockLootTableType.OTHER, additionalStrings = "example:example_ingot")
     @EnglishTranslation("Example Ore")
     public static final DeferredBlock<?> EXAMPLE_ORE = BLOCK_FACTORY.create("example_ore", BlockPropertiesFactory.stone());
 
@@ -50,14 +55,24 @@ public final class ExampleBlocks {
     public static final DeferredBlock<?> EXAMPLE_LEAVES = BLOCK_FACTORY.createLeaves("example_leaves");
 
     @BlockModel(BlockModelType.LOG)
-    @BlockLootTable(BlockLootTableType.SILK_TOUCH)
+    @BlockLootTable
     @EnglishTranslation("Example Stripped Log")
     public static final DeferredBlock<?> EXAMPLE_STRIPPED_LOG = BLOCK_FACTORY.createLog("example_stripped_log");
 
     @BlockModel(BlockModelType.LOG)
     @BlockLootTable
     @EnglishTranslation("Example Log")
-    public static final DeferredBlock<?> EXAMPLE_LOG = BLOCK_FACTORY.createStrippableLog("example_log", EXAMPLE_STRIPPED_LOG);
+    public static final DeferredBlock<?> EXAMPLE_LOG = BLOCK_FACTORY.createLog("example_log", EXAMPLE_STRIPPED_LOG);
+
+    @BlockModel(BlockModelType.WOOD)
+    @BlockLootTable
+    @EnglishTranslation("Example Stripped Wood")
+    public static final DeferredBlock<?> EXAMPLE_STRIPPED_WOOD = BLOCK_FACTORY.createLog("example_stripped_wood");
+
+    @BlockModel(BlockModelType.WOOD)
+    @BlockLootTable
+    @EnglishTranslation("Example Wood")
+    public static final DeferredBlock<?> EXAMPLE_WOOD = BLOCK_FACTORY.createLog("example_wood", EXAMPLE_STRIPPED_WOOD);
 
     @BlockModel(BlockModelType.CROSS)
     @BlockLootTable
@@ -89,15 +104,37 @@ public final class ExampleBlocks {
     @EnglishTranslation("Example Pressure Plate")
     public static final DeferredBlock<?> EXAMPLE_PRESSURE_PLATE = BLOCK_FACTORY.createPressurePlate("example_planks_pressure_plate");
 
-    @BlockTagComponent("fences")
+    @BlockTagComponent("minecraft:fences")
     @BlockModel(BlockModelType.FENCE)
     @BlockLootTable
     @EnglishTranslation("Example Fence")
     public static final DeferredBlock<?> EXAMPLE_FENCE = BLOCK_FACTORY.createFence("example_planks_fence");
 
-    @BlockTagComponent("fence_gates")
+    @BlockTagComponent("minecraft:fence_gates")
     @BlockModel(BlockModelType.FENCE_GATE)
     @BlockLootTable
     @EnglishTranslation("Example Fence Gate")
-    public static final DeferredBlock<?> EXAMPLE_FENCE_GATE = BLOCK_FACTORY.createFenceGate("example_planks_fence_gate");
+    public static final DeferredBlock<?> EXAMPLE_FENCE_GATE = BLOCK_FACTORY.createFenceGate("example_planks_fence_gate", WoodType.OAK);
+
+    @BlockTagComponent("minecraft:signs")
+    @BlockModel(value = BlockModelType.SIGN, additionalStrings = {"example:wall_sign", "example:block/example_stripped_log"})
+    @BlockLootTable(value = BlockLootTableType.OTHER, additionalStrings = "example:sign")
+    @EnglishTranslation("Example Sign")
+    public static final DeferredBlock<StandingSignBlock> EXAMPLE_SIGN = BLOCK_FACTORY.createStandingSignWithoutItem("example_sign", 1f, WoodType.OAK);
+
+    @BlockTagComponent("minecraft:signs")
+    @BlockLootTable(value = BlockLootTableType.OTHER, additionalStrings = "example:sign")
+    @EnglishTranslation("Example Sign")
+    public static final DeferredBlock<WallSignBlock> EXAMPLE_WALL_SIGN = BLOCK_FACTORY.createWallSignWithoutItem("example_wall_sign", 1f, WoodType.OAK);
+
+    @BlockTagComponent("minecraft:hanging_signs")
+    @BlockModel(value = BlockModelType.HANGING_SIGN, additionalStrings = {"example:hanging_wall_sign", "example:block/example_stripped_log"})
+    @BlockLootTable(value = BlockLootTableType.OTHER, additionalStrings = "example:hanging_sign")
+    @EnglishTranslation("Example Hanging Sign")
+    public static final DeferredBlock<CeilingHangingSignBlock> EXAMPLE_HANGING_SIGN = BLOCK_FACTORY.createCeilingHangingSignWithoutItem("example_hanging_sign", 1f, WoodType.OAK);
+
+    @BlockTagComponent("minecraft:hanging_signs")
+    @BlockLootTable(value = BlockLootTableType.OTHER, additionalStrings = "example:hanging_sign")
+    @EnglishTranslation("Example Hanging Sign")
+    public static final DeferredBlock<WallHangingSignBlock> EXAMPLE_HANGING_WALL_SIGN = BLOCK_FACTORY.createWallHangingSignWithoutItem("example_wall_hanging_sign", 1f, WoodType.OAK);
 }
