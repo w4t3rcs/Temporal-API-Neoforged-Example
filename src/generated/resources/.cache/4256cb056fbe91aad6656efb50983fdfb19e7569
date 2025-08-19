@@ -1,4 +1,4 @@
-// 1.21.1	2025-07-02T23:23:49.0577817	Item Models: example
+// 1.21.1	2025-08-18T21:32:27.7516613	Item Models: example
 928d2dcddfb1ea1cad237c902ab701c4be506729 assets/example/models/item/example_boots.json
 81c78742511bc41f4850521b7516a76f3e576575 assets/example/models/item/example_boots_amethyst_trim.json
 da43b731cdc7a63e27bfec17d638674361c81cd6 assets/example/models/item/example_boots_copper_trim.json
@@ -33,6 +33,7 @@ e886f82ffd1088a719cc5086996bc4327f79c2a5 assets/example/models/item/example_cros
 5b976e943e1604690238aef13280de33e7a72637 assets/example/models/item/example_crossbow_pulling_1.json
 a5c65eada5529439f31a06b12be49c9aee8d7e8b assets/example/models/item/example_crossbow_pulling_2.json
 29bde2078aa92c298afb0117d670761477462419 assets/example/models/item/example_fuel.json
+02b1774a7ddadded51bb2d65a851a1ef0e527ec4 assets/example/models/item/example_hanging_sign.json
 b0faad455b932db126989a56efd1398cc78775e5 assets/example/models/item/example_helmet.json
 7a0dafbd258a0249ce7d06ef275897cb77fa6734 assets/example/models/item/example_helmet_amethyst_trim.json
 9a41d7fa26312c36c74ac4e6bc844bb86316d41c assets/example/models/item/example_helmet_copper_trim.json
@@ -56,4 +57,5 @@ bd9d95e2f5918bcbf3f66ed53dff75b835c9abf2 assets/example/models/item/example_legg
 4fcab95737c91d52028788c74fcf74f8113fdcfe assets/example/models/item/example_leggings_netherite_trim.json
 4ad719220acfbd0295687a35ae2fb7637fd71ee1 assets/example/models/item/example_leggings_quartz_trim.json
 c91531a175fb836cd7a40cec5963a4757c1e5726 assets/example/models/item/example_leggings_redstone_trim.json
+f8625b45dddae136b166714e8901658bf6c39d1b assets/example/models/item/example_sign.json
 c5ae9d95ce76a7ad09469f28741be5cadbfe3bdb assets/example/models/item/example_sword.json

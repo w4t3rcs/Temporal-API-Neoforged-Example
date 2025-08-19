@@ -1,7 +1,8 @@
-// 1.21.1	2025-07-02T22:21:54.3421811	Loot Tables
+// 1.21.1	2025-08-18T21:32:27.739625	Loot Tables
 f0723f93e6bb7501603dd34c1c59b092f4706be0 data/example/loot_table/blocks/example_block.json
 6ecc16cb81b57bd0a38c6276478217d7f376465a data/example/loot_table/blocks/example_flower.json
 327baa3620b2fbc82fa791b4c012fbebc4b63aa0 data/example/loot_table/blocks/example_grass.json
+d94b4b89fddfa54af865e4c117f9d1a677b6d738 data/example/loot_table/blocks/example_hanging_sign.json
 e9bb280b28b519e1bf85664041662cb2232dd56b data/example/loot_table/blocks/example_leaves.json
 02ad91a1c4ab25e2c274903e12f6313e71dead53 data/example/loot_table/blocks/example_log.json
 002475707d3257448ecb7ab3baa5b1ecde0114bf data/example/loot_table/blocks/example_ore.json
@@ -13,5 +14,10 @@ d41bf381b329ff53baabeb878b4aef08c7dfcda4 data/example/loot_table/blocks/example_
 0874d418c8ba62e40324139a87f40df7de6279c6 data/example/loot_table/blocks/example_planks_slab.json
 d8bb8f30b6e3c26f240fbdffcb788fcabaf921a7 data/example/loot_table/blocks/example_planks_stairs.json
 1a75f316846bc29feb86bce876f1f7451ffbe13d data/example/loot_table/blocks/example_sapling.json
-a6bc2eabcacd4f0af7b15645c7bda16f0135022a data/example/loot_table/blocks/example_stripped_log.json
+75fadaeddfe27d87865d73daf965822a1c75b99e data/example/loot_table/blocks/example_sign.json
+8115f68ba790a463cf04630f20ca68f3ea8ea196 data/example/loot_table/blocks/example_stripped_log.json
+228f86773ef7d94e7d37f18b5c40458a9a832c1e data/example/loot_table/blocks/example_stripped_wood.json
+e9fba256da4cc957dc3ec343a0403417bb683efc data/example/loot_table/blocks/example_wall_hanging_sign.json
+f8660f9762cf1a3e7423285fc764f3071af37036 data/example/loot_table/blocks/example_wall_sign.json
+fc2b67f98e65a033314a7e15c07b8cb71b2aa4f1 data/example/loot_table/blocks/example_wood.json
 6a9819ae0cb255cfa8adf22d4e0805a07c7e7852 data/example/loot_table/blocks/potted_example_flower.json
